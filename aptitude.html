@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptitude Test | Career & Education Advisor</title>
+  <link rel="stylesheet" href="aptitude.css" />
+</head>
+
+<body class="aptitude-body">
+  <!-- ===== HEADER ===== -->
+  <header class="aptitude-header">
+    <h1>🎯 Aptitude Assessment</h1>
+    <nav class="aptitude-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#" class="active">Aptitude</a></li>
+        <li><a href="blockchain.html">Blockchain</a></li>
+        <li><a href="rewards.html" class="active">Rewards</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <section class="aptitude-section">
+    <h2>Test Your Skills & Find Your Ideal Career Path</h2>
+    <p>Answer the questions below. The AI advisor will analyze your responses and suggest personalized career options based on logic, verbal, and numerical reasoning.</p>
+
+    <div class="aptitude-container">
+      <form id="aptitudeForm">
+        <!-- Question 1 -->
+        <div class="question">
+          <label>1️⃣ If A = 1, B = 2, ... Z = 26, what is the sum of the letters in the word “CAT”?</label>
+          <input type="number" name="q1" required />
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+          <label>2️⃣ Find the next number in the series: 2, 4, 8, 16, ?</label>
+          <input type="number" name="q2" required />
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+          <label>3️⃣ Choose the odd one out: Apple, Banana, Carrot, Mango</label>
+          <input type="text" name="q3" required />
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+          <label>4️⃣ If all roses are flowers and some flowers fade quickly, can we conclude that some roses fade quickly?</label>
+          <select name="q4" required>
+            <option value="">--Select--</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="Cannot say">Cannot say</option>
+          </select>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+          <label>5️⃣ If the clock shows 3:15, what is the angle between the hour and minute hands?</label>
+          <input type="number" name="q5" required />
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Answers</button>
+      </form>
+
+      <div class="result-box" id="resultBox">
+        <h3>Your AI-Generated Career Suggestion</h3>
+        <p id="resultText">Submit your answers to see your result.</p>
+        <canvas id="resultChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="aptitude-footer">
+    <p>© 2025 One-Stop Career & Education Advisor | Powered by AI + Blockchain</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="aptitude.js"></script>
+  <script src="gamification.js"></script>
+
+</body>
+<script>
+    // Wait for DOM load
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("aptitudeForm");
+  form.addEventListener("submit", handleSubmit);
+});
+
+// Predefined correct answers (for demo purposes)
+const correctAnswers = {
+  q1: 24, // C(3)+A(1)+T(20)=24
+  q2: 32, // Next in 2,4,8,16
+  q3: "Carrot", // Odd one out
+  q4: "Cannot say", // Logic reasoning
+  q5: 7.5 // Angle at 3:15 (calculated)
+};
+
+// Suggested careers based on score
+const careerSuggestions = [
+  { name: "Software Engineer", minScore: 4 },
+  { name: "Data Scientist", minScore: 3 },
+  { name: "Business Analyst", minScore: 2 },
+  { name: "Marketing Specialist", minScore: 0 }
+];
+
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  let score = 0;
+  let total = 5;
+
+  // Check each answer
+  for (let i = 1; i <= total; i++) {
+    const userAnswer = form[`q${i}`].value.toString().trim();
+    if (userAnswer.toLowerCase() === correctAnswers[`q${i}`].toString().toLowerCase()) {
+      score++;
+    }
+  }
+
+  // Determine career suggestion
+  let suggestedCareer = careerSuggestions.find(c => score >= c.minScore).name;
+
+  // Display result
+  const resultText = document.getElementById("resultText");
+  resultText.textContent = `You scored ${score}/${total}. Recommended Career: ${suggestedCareer}`;
+
+  // Render chart
+  renderChart(score, total);
+}
+
+// Chart.js for performance visualization
+function renderChart(score, total) {
+  const ctx = document.getElementById("resultChart").getContext("2d");
+  
+  // Destroy existing chart if exists
+  if (window.aptitudeChart) window.aptitudeChart.destroy();
+
+  window.aptitudeChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Logical Reasoning', 'Numerical Ability', 'Verbal Ability', 'Critical Thinking', 'Clock/Angle'],
+      datasets: [{
+        label: 'Score',
+        data: [score, score, score, score, score], // Simple demo: same score for all
+        backgroundColor: 'rgba(0, 224, 255, 0.6)',
+        borderColor: 'rgba(0, 224, 255, 1)',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 5
+        }
+      },
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+}
+
+document.getElementById("submitTestBtn").addEventListener("click", function() {
+    // Logic to check answers
+    const passed = true; // replace with actual result checking
+    
+    if (passed) {
+        alert("🎉 Test Passed! You earned 30 points.");
+        addPoints("Aptitude test passed", 30); // Award points
+    } else {
+        alert("❌ Test Failed. Try again to earn points.");
+    }
+});
+
+</script>
+</html>

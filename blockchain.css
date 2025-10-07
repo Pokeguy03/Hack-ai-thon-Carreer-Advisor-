@@ -1,0 +1,164 @@
+/* ==== BLOCKCHAIN PAGE CSS ==== */
+
+body.blockchain-body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+  }
+  
+  /* ==== HEADER ==== */
+  .blockchain-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .blockchain-header h1 {
+    color: #00e0ff;
+  }
+  
+  .blockchain-nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+  }
+  
+  .blockchain-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .blockchain-nav a:hover,
+  .blockchain-nav a.active {
+    color: #00e0ff;
+  }
+  
+  /* ==== MAIN SECTION ==== */
+  .blockchain-section {
+    padding: 70px 10%;
+    text-align: center;
+  }
+  
+  .blockchain-section h2 {
+    color: #00e0ff;
+    margin-bottom: 15px;
+    font-size: 2rem;
+  }
+  
+  .blockchain-section p {
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  /* ==== VERIFICATION INPUT & BUTTON ==== */
+  .blockchain-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  
+  .blockchain-container input {
+    width: 300px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+  
+  .blockchain-container button {
+    background: #00e0ff;
+    color: #111;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+  
+  .blockchain-container button:hover {
+    background: #fff;
+    color: #00e0ff;
+    transform: scale(1.05);
+  }
+  
+  /* ==== VERIFICATION RESULT ==== */
+  .verification-result {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+    text-align: center;
+    transition: 0.3s ease;
+  }
+  
+  /* ==== BLOCKCHAIN LEDGER ==== */
+  .blockchain-ledger {
+    margin-top: 50px;
+    text-align: left;
+  }
+  
+  .blockchain-ledger h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+  }
+  
+  .blockchain-ledger ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .blockchain-ledger li {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 224, 255, 0.2);
+    font-size: 0.95rem;
+  }
+  
+  /* ==== FOOTER ==== */
+  .blockchain-footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: 50px;
+  }
+  
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 768px) {
+    .blockchain-header,
+    .blockchain-nav ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .blockchain-container input {
+      width: 90%;
+    }
+  
+    .blockchain-container button {
+      width: 50%;
+    }
+  }
+  

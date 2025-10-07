@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Career & Education Advisor</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-header">
+        <h1>Welcome, Student!</h1>
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="#recommendations">AI Recommendations</a></li>
+                <li><a href="#blockchain">Blockchain Record</a></li>
+                <li><a href="#arvr">AR/VR Experience</a></li>
+                <li><a href="#progress">Progress Tracker</a></li>
+                <li><a href="index.html">Logout</a></li>
+                <li><a href="rewards.html" class="active">Rewards</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="recommendations" class="section">
+        <h2>🎯 AI-Powered Career Recommendations</h2>
+        <p>Our AI analyzes your skills, interests, and academic performance to suggest suitable career paths and courses.</p>
+        <div class="recommendation-cards">
+            <div class="card">
+                <h3>Software Engineer</h3>
+                <p>Based on your strong analytical and programming skills, we recommend exploring Software Development and AI Engineering.</p>
+                <button onclick="exploreCareer('Software Engineer')">Explore Path</button>
+            </div>
+            <div class="card">
+                <h3>Data Scientist</h3>
+                <p>Your aptitude and interest in data analytics make this a strong career choice. Learn Python, ML, and Statistics to get started.</p>
+                <button onclick="exploreCareer('Data Scientist')">Explore Path</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="blockchain" class="section">
+        <h2>🔗 Blockchain Verified Records</h2>
+        <p>All your certifications, skill achievements, and progress data are securely stored and verified through blockchain technology.</p>
+        <div class="blockchain-container">
+            <div class="card">
+                <h3>Smart Contract ID:</h3>
+                <p><code>0xA9F45C7b3E4D123F</code></p>
+                <button onclick="viewBlockchainRecord()">View My Records</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="arvr" class="section">
+        <h2>🕶️ AR/VR Career Exploration</h2>
+        <p>Immerse yourself in real-world job environments through AR/VR simulations — experience what your future career feels like!</p>
+        <div class="arvr-container">
+            <div class="card">
+                <h3>Virtual Lab Simulation</h3>
+                <p>Explore how scientists work in a controlled lab environment through an interactive 3D VR space.</p>
+                <button onclick="launchARVR('lab')">Launch VR</button>
+            </div>
+            <div class="card">
+                <h3>AR Career Explorer</h3>
+                <p>Use your phone’s camera to project real-world 3D job environments and interact with AI mentors.</p>
+                <button onclick="launchARVR('career')">Try AR</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="progress" class="section">
+        <h2>📊 Progress Tracker</h2>
+        <p>Track your academic, skill, and career progress with visual insights and analytics.</p>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <span style="width: 75%;">AI Skill Progress – 75%</span>
+            </div>
+            <div class="progress-bar">
+                <span style="width: 60%;">Communication Skills – 60%</span>
+            </div>
+            <div class="progress-bar">
+                <span style="width: 45%;">Career Planning – 45%</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <p>© 2025 One-Stop Career & Education Advisor | Powered by AI & Blockchain</p>
+    </footer>
+    <script src="gamification.js"></script>
+
+
+</body>
+</html>
+
+<script>
+    // Wait for the DOM to fully load
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("Career & Education Advisor Dashboard Loaded ✅");
+
+    // Animate progress bars
+    animateProgressBars();
+
+    // Add smooth scrolling to navigation
+    document.querySelectorAll('.dashboard-nav a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            if (this.getAttribute('href').startsWith('#')) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+
+// 🎯 Function to show AI career exploration alert
+function exploreCareer(careerName) {
+    const careerDetails = {
+        "Software Engineer": "Roadmap:\n1️⃣ Learn C++/Python/JavaScript\n2️⃣ Practice DSA\n3️⃣ Learn Web or App Development\n4️⃣ Work on projects\n5️⃣ Build your portfolio",
+        "Data Scientist": "Roadmap:\n1️⃣ Master Python & Pandas\n2️⃣ Learn ML Algorithms\n3️⃣ Build models on Kaggle\n4️⃣ Learn Data Visualization\n5️⃣ Deploy using Flask/Streamlit"
+    };
+
+    alert(`🚀 ${careerName} Path:\n${careerDetails[careerName]}`);
+}
+
+// 🔗 Simulate Blockchain Record Viewing
+function viewBlockchainRecord() {
+    const record = {
+        id: "0xA9F45C7b3E4D123F",
+        name: "John Doe",
+        achievements: [
+            "AI Fundamentals Certified ✅",
+            "Blockchain Basics Completed ✅",
+            "Career Path Analyzed ✅"
+        ],
+        timestamp: new Date().toLocaleString()
+    };
+
+    alert(`🧾 Blockchain Record Details:\nSmart Contract: ${record.id}\nStudent: ${record.name}\nAchievements:\n${record.achievements.join('\n')}\nLast Updated: ${record.timestamp}`);
+}
+
+// 🕶️ Simulate AR/VR launch
+function launchARVR(type) {
+    if (type === "lab") {
+        alert("🔬 Launching Virtual Lab Simulation...\nUse your VR headset or compatible browser to explore!");
+        window.open("https://vr-lab-demo.glitch.me/", "_blank"); // Replace with your own WebXR or Unity WebGL project
+    } else if (type === "career") {
+        alert("📱 Launching AR Career Explorer...\nPoint your camera to scan markers and experience jobs in AR!");
+        window.open("https://ar-career-demo.glitch.me/", "_blank");
+    }
+}
+
+// 📊 Animate progress bars smoothly
+function animateProgressBars() {
+    const bars = document.querySelectorAll('.progress-bar span');
+    bars.forEach(bar => {
+        bar.style.width = '0';
+        let targetWidth = bar.getAttribute('style').match(/width:\s*(\d+)%/)[1];
+        let current = 0;
+        let progress = setInterval(() => {
+            if (current >= targetWidth) {
+                clearInterval(progress);
+            } else {
+                current++;
+                bar.style.width = current + '%';
+                bar.textContent = bar.textContent.split('–')[0].trim() + " – " + current + "%";
+            }
+        }, 25);
+    });
+}
+
+// Optional: Simple greeting based on time
+(function timeGreeting() {
+    const hours = new Date().getHours();
+    let greeting = "Hello";
+
+    if (hours < 12) greeting = "Good Morning 🌞";
+    else if (hours < 18) greeting = "Good Afternoon ☀️";
+    else greeting = "Good Evening 🌙";
+
+    document.querySelector(".dashboard-header h1").textContent = `${greeting}, Student!`;
+})();
+
+</script>

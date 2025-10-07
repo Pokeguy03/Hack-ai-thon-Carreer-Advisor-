@@ -1,0 +1,154 @@
+/* ==== APTITUDE PAGE CSS ==== */
+
+body.aptitude-body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+  }
+  
+  /* ==== HEADER ==== */
+  .aptitude-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .aptitude-header h1 {
+    color: #00e0ff;
+  }
+  
+  .aptitude-nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+  }
+  
+  .aptitude-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .aptitude-nav a:hover,
+  .aptitude-nav a.active {
+    color: #00e0ff;
+  }
+  
+  /* ==== MAIN SECTION ==== */
+  .aptitude-section {
+    padding: 70px 10%;
+    text-align: center;
+  }
+  
+  .aptitude-section h2 {
+    color: #00e0ff;
+    margin-bottom: 15px;
+    font-size: 2rem;
+  }
+  
+  .aptitude-section p {
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  /* ==== FORM STYLING ==== */
+  .aptitude-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+  
+  form {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+  }
+  
+  .question {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  
+  .question label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .question input,
+  .question select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+  
+  .submit-btn {
+    background: #00e0ff;
+    color: #111;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  .submit-btn:hover {
+    background: #fff;
+    color: #00e0ff;
+    transform: scale(1.05);
+  }
+  
+  /* ==== RESULT BOX ==== */
+  .result-box {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+    text-align: center;
+  }
+  
+  .result-box h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+  }
+  
+  .result-box p {
+    color: #ccc;
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 768px) {
+    .aptitude-header,
+    .aptitude-nav ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    form, .result-box {
+      width: 95%;
+    }
+  }
+  

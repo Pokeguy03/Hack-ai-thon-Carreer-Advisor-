@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Verification | Advisor</title>
+  <link rel="stylesheet" href="blockchain.css" />
+</head>
+<body class="blockchain-body">
+  <!-- ===== HEADER ===== -->
+  <header class="blockchain-header">
+    <h1>🔗 Blockchain Credential Verification</h1>
+    <nav class="blockchain-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="rewards.html" class="active">Rewards</a></li>
+        <li><a href="#" class="active">Blockchain</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <section class="blockchain-section">
+    <h2>Securely Verify Your Achievements</h2>
+    <p>Enter your certificate ID or credential hash below to verify authenticity on the blockchain network.</p>
+
+    <div class="blockchain-container">
+      <input type="text" id="certificateId" placeholder="Enter Certificate ID / Hash" />
+      <button id="verifyBtn">Verify Credential</button>
+
+      <div class="verification-result" id="verificationResult">
+        <p>Enter a certificate ID to check verification status.</p>
+      </div>
+    </div>
+
+    <div class="blockchain-ledger">
+      <h3>Recent Verified Credentials</h3>
+      <ul id="ledgerList">
+        <!-- Sample ledger items will be populated here -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="blockchain-footer">
+    <p>© 2025 One-Stop Career & Education Advisor | Powered by Blockchain & AI</p>
+  </footer>
+
+  <script src="blockchain.js"></script>
+  <script src="gamification.js"></script>
+
+</body>
+<script>
+    // Sample blockchain ledger data (simulated)
+const ledger = [
+  { id: "CERT1001", user: "John Doe", status: "Verified" },
+  { id: "CERT1002", user: "Alice Smith", status: "Verified" },
+  { id: "CERT1003", user: "Bob Johnson", status: "Verified" },
+  { id: "CERT1004", user: "Mary Lee", status: "Verified" }
+];
+
+// Populate recent ledger
+function populateLedger() {
+  const ledgerList = document.getElementById("ledgerList");
+  ledgerList.innerHTML = ""; // Clear existing
+  ledger.forEach(entry => {
+    const li = document.createElement("li");
+    li.textContent = `${entry.id} — ${entry.user} (${entry.status})`;
+    ledgerList.appendChild(li);
+  });
+}
+
+// Simulated verification function
+function verifyCredential() {
+  const input = document.getElementById("certificateId").value.trim();
+  const resultDiv = document.getElementById("verificationResult");
+
+  if (!input) {
+    resultDiv.innerHTML = "<p>Please enter a certificate ID.</p>";
+    return;
+  }
+
+  const found = ledger.find(item => item.id.toLowerCase() === input.toLowerCase());
+
+  if (found) {
+    resultDiv.innerHTML = `<p>✅ Certificate ID <strong>${found.id}</strong> is <strong>${found.status}</strong>.</p>`;
+  } else {
+    resultDiv.innerHTML = `<p>❌ Certificate ID <strong>${input}</strong> not found or not verified.</p>`;
+  }
+}
+
+// Event listener
+document.getElementById("verifyBtn").addEventListener("click", verifyCredential);
+
+// Populate ledger on DOM load
+document.addEventListener("DOMContentLoaded", populateLedger);
+
+</script>
+</html>

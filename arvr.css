@@ -1,0 +1,137 @@
+/* ==== AR/VR PAGE CSS ==== */
+
+body.arvr-body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+  }
+  
+  /* ==== HEADER ==== */
+  .arvr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .arvr-header h1 {
+    color: #00e0ff;
+  }
+  
+  .arvr-nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+  }
+  
+  .arvr-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .arvr-nav a:hover,
+  .arvr-nav a.active {
+    color: #00e0ff;
+  }
+  
+  /* ==== MAIN SECTION ==== */
+  .arvr-section {
+    padding: 70px 10%;
+    text-align: center;
+  }
+  
+  .arvr-section h2 {
+    color: #00e0ff;
+    margin-bottom: 15px;
+    font-size: 2rem;
+  }
+  
+  .arvr-section p {
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  /* ==== AR/VR SIMULATION CARDS ==== */
+  .arvr-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+  
+  .sim-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  
+  .sim-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.5);
+  }
+  
+  .sim-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .sim-card h3 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+  }
+  
+  .sim-card p {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+  
+  /* ==== FOOTER ==== */
+  .arvr-footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: 50px;
+  }
+  
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 768px) {
+    .arvr-header,
+    .arvr-nav ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .arvr-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .sim-card {
+      width: 95%;
+    }
+  }
+  

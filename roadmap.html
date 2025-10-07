@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Roadmap | Advisor</title>
+  <link rel="stylesheet" href="roadmap.css" />
+</head>
+<body class="roadmap-body">
+  <!-- ===== HEADER ===== -->
+  <header class="roadmap-header">
+    <h1>🛤 Personalized Career Roadmap</h1>
+    <nav class="roadmap-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="recommendations.html">Recommendations</a></li>
+        <li><a href="rewards.html" class="active">Rewards</a></li>
+        <li><a href="#" class="active">Roadmap</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <section class="roadmap-section">
+    <h2>Track Your Progress & Plan Your Career</h2>
+    <p>Follow the personalized roadmap below to achieve your career goals. Each milestone shows a skill, course, or achievement you should complete to move to the next level.</p>
+
+    <div class="roadmap-container" id="roadmapContainer">
+      <!-- Milestone cards will be injected dynamically -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="roadmap-footer">
+    <p>© 2025 One-Stop Career & Education Advisor | Powered by AI + Blockchain</p>
+  </footer>
+
+  <script src="roadmap.js"></script>
+  <script src="gamification.js"></script>
+
+</body>
+<script>
+    // Sample roadmap milestones (AI-driven)
+const milestones = [
+  { title: "Complete Aptitude Test", description: "Finish your logical, verbal, and numerical reasoning test.", progress: 20 },
+  { title: "Explore Recommended Careers", description: "Check AI suggestions based on your skills and interests.", progress: 40 },
+  { title: "Enroll in Relevant Courses", description: "Start courses to build required skills for your chosen career path.", progress: 60 },
+  { title: "Build Projects & Portfolio", description: "Practical experience through projects, internships, and portfolio creation.", progress: 80 },
+  { title: "Apply for Jobs / Higher Studies", description: "Leverage your skills and certifications to enter your desired field.", progress: 100 }
+];
+
+// Populate milestones
+function populateRoadmap() {
+  const container = document.getElementById("roadmapContainer");
+
+  milestones.forEach((milestone, index) => {
+    const card = document.createElement("div");
+    card.classList.add("milestone-card");
+    card.innerHTML = `
+      <h3>${milestone.title}</h3>
+      <p>${milestone.description}</p>
+      <div class="progress-bar"><span></span></div>
+    `;
+
+    // Add click event to mark milestone completed
+    card.addEventListener("click", () => completeMilestone(card, milestone.progress));
+
+    container.appendChild(card);
+  });
+}
+
+// Mark milestone completed
+function completeMilestone(card, progress) {
+  if (!card.classList.contains("completed")) {
+    card.classList.add("completed");
+    const progressBar = card.querySelector(".progress-bar span");
+    progressBar.style.width = progress + "%";
+  }
+}
+
+// Initialize roadmap on DOM load
+document.addEventListener("DOMContentLoaded", populateRoadmap);
+
+function completeMilestone(milestoneName) {
+  // Mark milestone visually as completed
+  const button = event.target;
+  button.textContent = "Completed ✅";
+  button.disabled = true;
+  
+  // Award points via central gamification system
+  addPoints(`Roadmap milestone completed: ${milestoneName}`, 50);
+  
+  // Optional: Show notification
+  alert(`🎉 You earned 50 points for completing: ${milestoneName}`);
+}
+
+
+</script>
+</html>

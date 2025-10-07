@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rewards Store | Advisor</title>
+  <link rel="stylesheet" href="rewards.css" />
+</head>
+<body class="rewards-body">
+  <!-- ===== HEADER ===== -->
+  <header class="rewards-header">
+    <h1>🏆 Blockchain Rewards Store</h1>
+    <nav class="rewards-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="#" class="active">Rewards</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== POINTS BALANCE ===== -->
+  <section class="points-section">
+    <h2>Your Points Balance</h2>
+    <p>You have <span id="userPoints">0</span> points available!</p>
+  </section>
+
+  <!-- ===== REWARDS STORE ===== -->
+  <section class="rewards-section">
+    <h2>Redeem Your Points for Rewards</h2>
+    <div class="rewards-container" id="rewardsContainer">
+      <!-- Rewards cards populated via JS -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="rewards-footer">
+    <p>© 2025 One-Stop Career & Education Advisor | Blockchain Gamification</p>
+  </footer>
+
+  <script src="rewards.js"></script>
+  <script src="gamification.js"></script>
+
+</body>
+<script>
+    // Sample user points
+let userPoints = 250;
+
+// Rewards catalog
+const rewards = [
+  { name: "1-on-1 Mentorship", cost: 150 },
+  { name: "Exclusive AI Course", cost: 200 },
+  { name: "Digital Badge: Roadmap Complete", cost: 100 },
+  { name: "VR Lab Access", cost: 180 }
+];
+
+// Populate user points
+document.getElementById("userPoints").textContent = userPoints;
+
+// Populate rewards store
+function populateRewards() {
+  const container = document.getElementById("rewardsContainer");
+
+  rewards.forEach((reward, index) => {
+    const card = document.createElement("div");
+    card.classList.add("reward-card");
+
+    card.innerHTML = `
+      <h3>${reward.name}</h3>
+      <p>Cost: ${reward.cost} points</p>
+      <button onclick="redeemReward(${index})">Redeem</button>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// Redeem reward
+function redeemReward(index) {
+  const reward = rewards[index];
+
+  if (userPoints >= reward.cost) {
+    userPoints -= reward.cost;
+    alert(`✅ You successfully redeemed: ${reward.name}`);
+    document.getElementById("userPoints").textContent = userPoints;
+
+    // Here: Add blockchain transaction simulation
+    console.log(`Blockchain TX: Redeemed ${reward.name} for ${reward.cost} points`);
+  } else {
+    alert(`❌ Not enough points to redeem: ${reward.name}`);
+  }
+}
+
+// Initialize page
+document.addEventListener("DOMContentLoaded", populateRewards);
+
+</script>
+</html>

@@ -1,0 +1,201 @@
+/* ==== DASHBOARD GLOBAL ==== */
+body.dashboard-body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  /* ==== HEADER ==== */
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 224, 255, 0.2);
+  }
+  
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+    color: #00e0ff;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ==== NAVIGATION ==== */
+  .dashboard-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .dashboard-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .dashboard-nav a:hover,
+  .dashboard-nav a.active {
+    color: #00e0ff;
+  }
+  
+  /* ==== SECTION ==== */
+  .section {
+    padding: 70px 10%;
+    text-align: center;
+  }
+  
+  .section h2 {
+    font-size: 2rem;
+    color: #00e0ff;
+    margin-bottom: 15px;
+  }
+  
+  .section p {
+    color: #ccc;
+    font-size: 1rem;
+    max-width: 800px;
+    margin: 10px auto 40px;
+    line-height: 1.6;
+  }
+  
+  /* ==== CARDS ==== */
+  .recommendation-cards,
+  .blockchain-container,
+  .arvr-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+  
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px;
+    width: 280px;
+    text-align: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+  }
+  
+  .card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.12);
+  }
+  
+  .card h3 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+  }
+  
+  .card p {
+    font-size: 0.95rem;
+    color: #ddd;
+  }
+  
+  .card button {
+    background: #00e0ff;
+    color: #111;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+  
+  .card button:hover {
+    background: #fff;
+    color: #00e0ff;
+  }
+  
+  /* ==== PROGRESS TRACKER ==== */
+  .progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .progress-bar {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    height: 30px;
+    position: relative;
+    box-shadow: 0 0 8px rgba(0, 224, 255, 0.2);
+  }
+  
+  .progress-bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #00e0ff, #00ffb3);
+    color: #111;
+    text-align: center;
+    line-height: 30px;
+    border-radius: 20px 0 0 20px;
+    transition: width 0.5s ease;
+    font-weight: 600;
+  }
+  
+  /* ==== FOOTER ==== */
+  .dashboard-footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-top: 50px;
+  }
+  
+  /* ==== ANIMATIONS ==== */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .section, .card, .progress-container {
+    animation: fadeInUp 1s ease forwards;
+  }
+  
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 768px) {
+    .dashboard-header {
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px 20px;
+    }
+  
+    .dashboard-nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  
+    .recommendation-cards, .blockchain-container, .arvr-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .card {
+      width: 90%;
+    }
+  }
+  
